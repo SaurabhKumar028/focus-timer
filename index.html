@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Focus Timer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="focus">
+<main class="app">
+  <header>
+    <h1>Focus Timer</h1>
+    <button class="icon-btn" id="theme" type="button">Toggle theme</button>
+  </header>
+
+  <section class="card" aria-label="Timer">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-mode="focus" aria-selected="true">Focus</button>
+      <button class="tab" role="tab" data-mode="short" aria-selected="false">Short break</button>
+      <button class="tab" role="tab" data-mode="long" aria-selected="false">Long break</button>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52"/>
+        <circle class="bar" id="bar" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="time"><strong id="clock" aria-live="off">25:00</strong><span id="label">Time to focus</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="start" type="button">Start</button>
+      <button class="btn" id="reset" type="button">Reset</button>
+    </div>
+    <p class="stats" id="stats">0 focus sessions today</p>
+  </section>
+
+  <section class="card" aria-label="Tasks">
+    <h2>Tasks</h2>
+    <div class="add">
+      <input id="newTask" type="text" placeholder="What are you working on?" maxlength="80" aria-label="New task">
+      <button class="btn primary" id="addBtn" type="button" style="min-width:0;padding:11px 18px">Add task</button>
+    </div>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">No tasks yet. Add one above to get started.</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
